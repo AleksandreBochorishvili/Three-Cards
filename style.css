@@ -382,45 +382,74 @@ input {
   height: 100%;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 768px) {
   .reviews-section {
-    padding: 52px 0;
+    padding: 48px 0;
+  }
+
+  .reviews-container,
+  .footer-container {
+    width: calc(100% - 48px);
+  }
+
+  .reviews-header {
+    margin-bottom: 28px;
+  }
+
+  .reviews-title {
+    font-size: 22px;
+  }
+
+  .reviews-track {
+    gap: 16px;
   }
 
   .review-card {
-    flex-basis: min(680px, 82vw);
-    gap: 20px;
-    padding: 22px;
+    flex-basis: min(620px, 74vw);
+    gap: 18px;
+    min-height: 248px;
+    height: auto;
+    padding: 18px;
+    overflow: hidden;
   }
 
   .review-media {
-    flex-basis: 185px;
+    flex-basis: 140px;
+    height: 210px;
+  }
+
+  .review-author {
+    font-size: 16px;
+  }
+
+  .review-text {
+    font-size: 13px;
   }
 
   .form-section,
   .form-panel {
-    min-height: 560px;
+    min-height: 500px;
   }
 
   .form-panel {
-    width: 58%;
-    padding: 56px 7vw;
+    width: 56%;
+    padding: 44px clamp(28px, 6vw, 64px);
   }
 
   .footer-container {
     flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 28px 48px;
+    justify-content: space-between;
+    gap: 24px 32px;
   }
 
   .footer-logo {
-    margin-right: auto;
+    margin-right: 0;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 440px) {
   .reviews-section {
-    padding: 40px 0;
+    padding: 32px 0;
   }
 
   .reviews-container,
@@ -429,101 +458,151 @@ input {
   }
 
   .reviews-header {
-    margin-bottom: 24px;
+    margin-bottom: 18px;
   }
 
   .reviews-title {
-    font-size: 22px;
+    font-size: 20px;
   }
 
-  .review-card {
-    flex: 0 0 88vw;
-    flex-direction: column;
-    gap: 18px;
-    height: 360px;
-    padding: 16px;
+  .reviews-all {
+    font-size: 12px;
   }
 
-  .review-media {
-    flex: 0 0 auto;
-    width: 100%;
-    height: 200px;
-  }
-
-  .review-author {
-    margin-bottom: 10px;
-    font-size: 14px;
-  }
-
-  .review-text {
-    font-size: 13px;
-  }
-
-  .reviews-controls {
-    gap: 20px;
-    margin-top: 24px;
-  }
-
-  .reviews-arrows {
+  .reviews-track {
     gap: 12px;
   }
 
+  .review-card {
+    flex: 0 0 min(82vw, 360px);
+    flex-direction: row;
+    gap: 12px;
+    min-height: 174px;
+    height: auto;
+    padding: 12px;
+    overflow: hidden;
+  }
+
+  .review-media {
+    flex: 0 0 76px;
+    width: 76px;
+    height: 118px;
+  }
+
+  .review-body {
+    min-width: 0;
+  }
+
+  .review-author {
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+
+  .review-text {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .review-quote {
+    right: 10px;
+    bottom: -28px;
+    font-size: 100px;
+  }
+
+  .reviews-controls {
+    gap: 18px;
+    margin-top: 18px;
+  }
+
+  .reviews-arrows {
+    gap: 10px;
+  }
+
   .form-section {
-    min-height: 0;
-    padding: 24px 16px;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+    padding: 32px 16px;
     background-position: center;
   }
 
   .form-panel {
     width: 100%;
     min-height: 0;
-    padding: 32px 24px;
-    border-radius: 8px;
+    max-width: 360px;
+    padding: 28px 24px;
   }
 
   .form-panel h1 {
-    font-size: 28px;
+    font-size: 24px;
   }
 
   .form-panel > p {
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.5;
   }
 
   .form-panel form {
-    padding-top: 24px;
+    gap: 14px;
+    padding-top: 20px;
+  }
+
+  .underline-input {
+    font-size: 14px;
   }
 
   #submit {
-    margin-top: 16px;
+    min-height: 44px;
+    margin-top: 14px;
+    font-size: 14px;
   }
 
   .footer-container {
-    align-items: flex-start;
-    gap: 26px 20px;
-    padding: 28px 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "logo logo"
+      "socials socials"
+      "nav contacts"
+      "email email";
+    align-items: start;
+    gap: 18px 16px;
+    padding: 24px 0;
   }
 
   .footer-logo {
-    flex-basis: 100%;
-    margin: 0;
+    grid-area: logo;
+    justify-self: center;
   }
 
   .footer-logo img {
-    width: 72px;
+    width: 64px;
   }
 
   .footer-nav {
-    flex-basis: calc(50% - 10px);
-  }
-
-  .footer-contacts,
-  .footer-social-col {
-    flex-basis: 100%;
+    grid-area: nav;
   }
 
   .footer-social-col {
-    gap: 14px;
+    display: contents;
+  }
+
+  .footer-contacts {
+    grid-area: contacts;
+  }
+
+  .footer-social-col > .contact-item {
+    grid-area: email;
+  }
+
+  .social-links {
+    grid-area: socials;
+    justify-content: center;
+  }
+
+  .footer-nav a,
+  .contact-item {
+    font-size: 12px;
   }
 }
 
