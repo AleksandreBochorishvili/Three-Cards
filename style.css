@@ -72,12 +72,20 @@ input {
   display: flex;
   flex: 0 0 680px;
   gap: 26px;
-  min-height: 310px;
+  height: 310px;
   padding: 28px;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   border-radius: 10px;
   background: #ededed;
+  overscroll-behavior: contain;
   scroll-snap-align: start;
+  scrollbar-gutter: stable;
+}
+
+.review-card:focus-visible {
+  outline: 2px solid #0499dd;
+  outline-offset: 3px;
 }
 
 .review-card.is-active {
@@ -432,7 +440,7 @@ input {
     flex: 0 0 88vw;
     flex-direction: column;
     gap: 18px;
-    min-height: 0;
+    height: 360px;
     padding: 16px;
   }
 
